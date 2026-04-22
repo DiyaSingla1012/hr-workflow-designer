@@ -1,7 +1,7 @@
 import { PANEL_COMPONENTS } from "../constants/panels";
 
 type SwitchSidebarPanelProps = Readonly<{
-  active: "node-properties" | "available-nodes" | "none";
+  active: "node-properties" | "available-nodes" | "sandbox" | "none";
 }>;
 
 export function SwitchSidebarPanel({ active }: SwitchSidebarPanelProps) {

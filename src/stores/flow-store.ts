@@ -18,7 +18,7 @@ interface State {
   nodes: Node[];
   edges: Edge[];
   sidebar: {
-    active: "node-properties" | "available-nodes" | "none";
+    active: "node-properties" | "available-nodes" | "sandbox" | "none";
     panels: {
       nodeProperties: {
         selectedNode: { id: string; type: BuilderNodeType } | null | undefined;
@@ -135,7 +135,7 @@ export const useFlowStore = create<IFlowState>()((set, get) => ({
       }));
     },
     sidebar: {
-      setActivePanel: (panel: "node-properties" | "available-nodes" | "none") =>
+      setActivePanel: (panel: "node-properties" | "available-nodes" | "sandbox" | "none") =>
         set((state) => ({
           workflow: {
             ...state.workflow,

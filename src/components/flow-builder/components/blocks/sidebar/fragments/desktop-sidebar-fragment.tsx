@@ -3,11 +3,11 @@ import { SwitchSidebarPanel } from "../components/sidebar-switch-panel";
 import SidebarButtonItem from "../components/sidebar-button-item";
 import { Icon } from "@iconify/react";
 
+type ActivePanel = "node-properties" | "available-nodes" | "sandbox" | "none";
+
 type DesktopSidebarFragmentProps = Readonly<{
-  activePanel: "node-properties" | "available-nodes" | "none";
-  setActivePanel: (
-    panel: "node-properties" | "available-nodes" | "none"
-  ) => void;
+  activePanel: ActivePanel;
+  setActivePanel: (panel: ActivePanel) => void;
 }>;
 
 export function DesktopSidebarFragment({
@@ -21,7 +21,7 @@ export function DesktopSidebarFragment({
   }, [activePanel, setActivePanel]);
 
   return (
-    <div className="relative  max-w-sm w-fit flex shrink-0 divide-x divide-card-foreground/10">
+    <div className="relative max-w-sm w-fit flex shrink-0 divide-x divide-card-foreground/10">
       {activePanel !== "none" && (
         <div className="min-w-xs grow bg-card">
           <SwitchSidebarPanel active={activePanel} />
@@ -44,6 +44,15 @@ export function DesktopSidebarFragment({
             onClick={() => setActivePanel("node-properties")}
           >
             <Icon icon="mynaui:layers-three" className="size-5" />
+          </SidebarButtonItem>
+
+          <div className="mx-auto h-px w-4 bg-card-foreground/10" />
+
+          <SidebarButtonItem
+            active={activePanel === "sandbox"}
+            onClick={() => setActivePanel("sandbox")}
+          >
+            <Icon icon="solar:play-bold" className="size-5" />
           </SidebarButtonItem>
         </div>
       </div>
